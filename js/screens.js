@@ -5,12 +5,22 @@ import {PASSAGES, PASSAGE_BY_ID} from '../data/reader.js';
 import {LETTERS, DIPHTHONGS} from '../data/alphabet.js';
 import {S} from './store.js';
 import {dueCards, dueCount, ensureCards, grade, newCard, cardStats} from './srs.js';
-import {inline, esc} from './md.js';
+import {inline, esc, attr} from './md.js';
+import {speak, speakWords, stopSpeaking, canSpeak, voiceName} from './speech.js';
+import {openPron} from './pron.js';
 import {renderSections, renderParadigm, bindPronToggle, bar, corpusPill, shuffle} from './ui.js';
 import {buildLessonQueue, itemForCard} from './drills.js';
 import {I} from './icons.js';
 
 export const go = (h) => { location.hash = h; };
+
+/* Audio affordances appear only when there is a voice and audio is on, so a
+   device without a Greek voice shows no dead buttons. */
+export const audioOn = () => canSpeak() && S.settings.audio !== false;
+export const sayBtn = (text, cls = 'say') =>
+  audioOn() ? `<button class="${cls}" data-say="${attr(text)}" aria-label="Hear it">${I.speak}</button>` : '';
+export const pronBtn = (text, sub = '') =>
+  audioOn() ? `<button class="say" data-sayit="${attr(text)}" data-sayit-sub="${attr(sub)}" aria-label="Say it yourself">${I.mic}</button>` : '';
 
 /* ============================ LEARN ============================ */
 export function learnScreen(){
@@ -185,7 +195,28 @@ function sessionScreen({title, sub, back, queue, onFinish}){
       // answered is cleared on every redraw: a stray tap on the outgoing
       // question (the old buttons stay on screen for the 120ms hand-off)
       // must not leave the next question unanswerable.
-      const redraw = () => { answered = false; host.innerHTML = body(); wire(); };
+      /* Whatever the question happens to be, if a prompt block holds Greek it
+         gets a voice. Done by reading the rendered text rather than threading
+         a say-string through every generator in drills.js. */
+      const GREEK_RE = /[Ͱ-Ͽἀ-῿]/;
+      function addPromptAudio(){
+        if (!audioOn()) return;
+        host.querySelectorAll('.prompt').forEach(p=>{
+          if (p.querySelector('.prompt-acts')) return;
+          const el = p.querySelector('.big') || p;
+          const text = (el.textContent || '').trim();
+          if (!GREEK_RE.test(text)) return;
+          const acts = document.createElement('div');
+          acts.className = 'prompt-acts';
+          acts.innerHTML = `<button class="chip" data-hear>${I.speak}Hear it</button>
+            <button class="chip" data-mine>${I.mic}Say it</button>`;
+          p.appendChild(acts);
+          acts.querySelector('[data-hear]').addEventListener('click', ()=>speak(text, {rate:S.settings.rate ?? 0.8}));
+          acts.querySelector('[data-mine]').addEventListener('click', ()=>openPron(text));
+        });
+      }
+
+      const redraw = () => { answered = false; host.innerHTML = body(); wire(); addPromptAudio(); };
 
       function advance(ok){
         results[i] = ok ? 'ok' : 'no';
@@ -226,6 +257,7 @@ function sessionScreen({title, sub, back, queue, onFinish}){
           host.querySelector('[data-back]').classList.remove('hidden');
           host.querySelector('[data-grade]').classList.remove('hidden');
           showBtn.classList.add('hidden');
+          addPromptAudio();   // the answer may be the Greek side
         });
 
         host.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click', ()=>{
@@ -239,7 +271,7 @@ function sessionScreen({title, sub, back, queue, onFinish}){
           advance(g > 0);
         }));
       }
-      wire();
+      wire(); addPromptAudio();
     }};
 }
 
@@ -266,7 +298,10 @@ export function readScreen(id){
       <p class="small muted">${inline(p.blurb)}</p>
       <div class="seg"><button data-en="0" class="${showEn?'':'on'}">Greek only</button><button data-en="1" class="${showEn?'on':''}">With English</button></div>
       ${p.verses.map((v,vi)=>`<div class="rd-verse">
-        <div class="rd-n">${esc(p.ref.split(':')[0].trim())}:${v.n}</div>
+        <div class="rd-head">
+          <div class="rd-n">${esc(p.ref.split(':')[0].trim())}:${v.n}</div>
+          ${audioOn()?`<button class="say" data-verse="${vi}" aria-label="Hear this verse">${I.speak}</button>`:''}
+        </div>
         <div class="rd-gk">${v.words.map((w,wi)=>
           `<span class="rd-w ${S.wordSeen(p.id, vi*100+wi)?'seen':''}" data-w="${vi}.${wi}">${esc(w.w)}</span>`).join(' ')}</div>
         ${showEn?`<div class="rd-en">${esc(v.en)}</div>`:''}
@@ -278,6 +313,24 @@ export function readScreen(id){
   return {title:p.title, sub:p.ref, back:'#/read', html:render(),
     mount(root, rerender){
       root.querySelectorAll('[data-en]').forEach(b=>b.addEventListener('click',()=>{ showEn = b.dataset.en==='1'; rerender(); }));
+
+      /* Speak a verse and light each word as the voice reaches it. */
+      let speakingVerse = null;
+      root.querySelectorAll('[data-verse]').forEach(btn=>btn.addEventListener('click', ()=>{
+        const vi = +btn.dataset.verse;
+        const spans = [...root.querySelectorAll(`[data-w^="${vi}."]`)];
+        const clear = ()=>{ spans.forEach(s=>s.classList.remove('now')); btn.classList.remove('speaking'); };
+        if (speakingVerse === vi){ stopSpeaking(); clear(); speakingVerse = null; return; }
+        root.querySelectorAll('.rd-w.now').forEach(s=>s.classList.remove('now'));
+        root.querySelectorAll('.say.speaking').forEach(s=>s.classList.remove('speaking'));
+        speakingVerse = vi; btn.classList.add('speaking');
+        speakWords(p.verses[vi].words.map(w=>w.w), {
+          rate: S.settings.rate ?? 0.8,
+          onIndex: i => { spans.forEach(s=>s.classList.remove('now')); if (i>=0) spans[i]?.classList.add('now'); },
+          onEnd: () => { clear(); speakingVerse = null; },
+        });
+      }));
+
       let pop = null;
       root.querySelectorAll('[data-w]').forEach(span=>span.addEventListener('click', ()=>{
         const [vi,wi] = span.dataset.w.split('.').map(Number);
@@ -293,9 +346,15 @@ export function readScreen(id){
             <div class="lx">${esc(w.l)}</div>
             <div class="ps">${esc(w.p)}</div>
             <div class="gl">${esc(w.g)}</div>
-          </div><button class="iconbtn" data-x aria-label="Close">${I.close}</button></div>`;
+          </div><button class="iconbtn" data-x aria-label="Close">${I.close}</button></div>
+          ${audioOn()?`<div class="pop-acts">
+            <button class="chip" data-hear>${I.speak}Hear it</button>
+            <button class="chip" data-mine>${I.mic}Say it</button>
+          </div>`:''}`;
         document.body.appendChild(pop);
         pop.querySelector('[data-x]').addEventListener('click', ()=>{ pop.remove(); pop=null; span.classList.remove('sel'); });
+        pop.querySelector('[data-hear]')?.addEventListener('click', ()=>speak(w.w, {rate:S.settings.rate ?? 0.8}));
+        pop.querySelector('[data-mine]')?.addEventListener('click', ()=>{ pop?.remove(); pop=null; openPron(w.w, `${w.l} · ${w.g}`); });
       }));
     }};
 }
@@ -362,6 +421,7 @@ export function vocabRefScreen(){
             ${v.der?.length?`<div class="vgl dim" style="font-size:12px">${esc(v.der.join(', '))}</div>`:''}
           </div>
           <div class="vf">${v.freq?v.freq+'×':''}${card?`<br>${card.interval}d`:''}<br>U${v.unit}</div>
+          ${sayBtn(v.lex || v.gk)}
         </div>`;}).join('') || `<div class="empty"><div class="em">∅</div>Nothing matches.</div>`}
     </div>`;
   };
@@ -410,6 +470,20 @@ export function settingsScreen(){
     <div class="seg"><button data-pr="er" class="${pr==='er'?'on':''}">Erasmian</button>
       <button data-pr="koi" class="${pr==='koi'?'on':''}">Restored Koine</button></div>
     <p class="small muted">Erasmian gives every letter a distinct sound, which helps while you are learning to spell. Restored Koine is closer to how first-century speakers actually sounded.</p>
+
+    <hr class="sep">
+    <div class="xs">Voice</div>
+    ${canSpeak() ? `
+      <div class="seg"><button data-au="1" class="${S.settings.audio!==false?'on':''}">On</button>
+        <button data-au="0" class="${S.settings.audio===false?'on':''}">Off</button></div>
+      <div class="xs" style="margin-top:14px">Speed</div>
+      <div class="seg">${[['0.65','Slow'],['0.8','Steady'],['1','Natural']].map(([v,l])=>
+        `<button data-rate="${v}" class="${String(S.settings.rate ?? 0.8)===v?'on':''}">${l}</button>`).join('')}</div>
+      <p class="small muted">Your device reads the Greek with <b>${esc(voiceName()||'its Greek voice')}</b>, offline. Tap the speaker beside any Greek to hear it; in a text, each word lights up as it is read.</p>
+      <p class="small muted">One thing to know: this is a <b>modern</b> Greek voice, the only kind a phone ships. Modern Greek descends from Koine, so it is a fair guide to the restored pronunciation — but it is not Erasmian. It says <span class="gk">β</span> as <i>v</i> and <span class="gk">η</span> as <i>i</i>, where Erasmian says <i>b</i> and a long <i>e</i>. Use it for rhythm, stress and vowel length; trust the lessons for the consonants.</p>
+      <p class="small muted">“Say it” records you and plays the two back in turn, with your waveform and both durations. It deliberately gives no score: nothing on a phone can grade a phoneme offline, and a made-up number would teach you the wrong thing. Recordings stay on the device and are dropped when you close the panel.</p>
+    ` : `<p class="small muted">This device has no Greek voice installed, so audio is off. On iPhone and iPad, add one under Settings → Accessibility → Spoken Content → Voices → Greek, then reopen this app.</p>`}
+
     <hr class="sep">
     <div class="xs">Your data</div>
     <p class="small muted">Everything is stored on this device only. Nothing is uploaded anywhere.</p>
@@ -427,6 +501,11 @@ export function settingsScreen(){
         S.setSetting('theme', b.dataset.th);
         document.documentElement.dataset.theme = b.dataset.th; rerender(); }));
       root.querySelectorAll('[data-pr]').forEach(b=>b.addEventListener('click',()=>{ S.setSetting('pron', b.dataset.pr); rerender(); }));
+      root.querySelectorAll('[data-au]').forEach(b=>b.addEventListener('click',()=>{ S.setSetting('audio', b.dataset.au==='1'); rerender(); }));
+      root.querySelectorAll('[data-rate]').forEach(b=>b.addEventListener('click',()=>{
+        S.setSetting('rate', parseFloat(b.dataset.rate)); rerender();
+        speak('\u1f10\u03bd \u1f00\u03c1\u03c7\u1fc7 \u1f26\u03bd \u1f41 \u03bb\u03cc\u03b3\u03bf\u03c2', {rate: parseFloat(b.dataset.rate)});
+      }));
       root.querySelector('[data-export]').addEventListener('click', async ()=>{
         try{ await navigator.clipboard.writeText(S.export()); msg.textContent='Copied.'; }
         catch(e){ msg.textContent='Could not reach the clipboard.'; }

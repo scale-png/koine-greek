@@ -25,6 +25,8 @@ const ASSETS = [
   "./js/app.js",
   "./js/drills.js",
   "./js/icons.js",
+  "./js/pron.js",
+  "./js/speech.js",
   "./js/md.js",
   "./js/screens.js",
   "./js/srs.js",

@@ -20,6 +20,11 @@ export const I = {
   /* settings: three rules, three stops */
   sliders: svg(`<path d="M3.6 7.2h9.2M17 7.2h3.4M3.6 12h3.4M11.2 12h9.2M3.6 16.8h11M18.6 16.8h1.8"/><circle cx="15" cy="7.2" r="1.8"/><circle cx="9.2" cy="12" r="1.8"/><circle cx="16.6" cy="16.8" r="1.8"/>`),
 
+  /* voice: a speaker with one arc — sound, not volume control */
+  speak: svg(`<path d="M4.4 9.4h3.1l4.3-3.6v12.4l-4.3-3.6H4.4z"/><path d="M15.6 9.1a4.1 4.1 0 0 1 0 5.8"/><path d="M18.3 6.4a7.9 7.9 0 0 1 0 11.2"/>`),
+  play:  svg(`<path d="M8.4 5.6 18.2 12l-9.8 6.4z"/>`),
+  mic:   svg(`<rect x="9.2" y="3.2" width="5.6" height="10.4" rx="2.8"/><path d="M5.8 11.4a6.2 6.2 0 0 0 12.4 0"/><path d="M12 17.6v3.2"/>`),
+
   back:  svg(`<path d="M14.6 5.4 8 12l6.6 6.6"/>`),
   close: svg(`<path d="m6.6 6.6 10.8 10.8M17.4 6.6 6.6 17.4"/>`),
   check: svg(`<path d="m4.4 12.6 5.1 5.1L19.6 6.6"/>`),

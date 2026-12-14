@@ -301,6 +301,51 @@ td:first-child{color:var(--ink-2)}
   border-bottom:2px solid transparent;margin-bottom:-1px}
 .seg button.on{background:none;color:var(--ink);border-bottom-color:var(--accent);box-shadow:none}
 
+/* ===== voice ===== */
+/* A speak button is a margin mark, not a control: it sits quietly beside the
+   Greek at the weight of a hairline until you touch it. */
+.say{display:inline-grid;place-items:center;width:25px;height:25px;flex:none;color:var(--line-2);
+  vertical-align:middle;margin-left:7px;transition:color .15s}
+.say svg{width:16px;height:16px;display:block}
+.say:active{color:var(--accent)}
+.say.speaking{color:var(--accent)}
+.say[disabled]{opacity:.35;pointer-events:none}
+.vrow .say{align-self:center;margin-left:4px}
+.alpha-c .l .say{margin-left:5px}
+
+.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border:1px solid var(--line-2);
+  border-radius:2px;font-size:14px;color:var(--ink-2);font-variant-caps:small-caps;letter-spacing:.06em}
+.chip svg{width:16px;height:16px;flex:none}
+.chip:active{background:var(--bg-2);color:var(--ink)}
+.prompt-acts{display:flex;gap:10px;justify-content:center;margin-top:20px}
+.pop-acts{display:flex;gap:10px;margin-top:14px}
+.pop-acts .chip{flex:1;justify-content:center}
+
+.rd-head{display:flex;align-items:center;gap:2px;margin-bottom:3px}
+.rd-head .rd-n{margin-bottom:0}
+.rd-w.now{background:var(--accent-dim);color:var(--ink)}
+:root[data-theme="dark"] .rd-w.now{background:var(--accent-dim);color:var(--ink)}
+
+/* ===== say it: record and compare ===== */
+.pron .w{margin-bottom:2px}
+.pron-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.pron-row:first-of-type{border-top:1px solid var(--line);margin-top:14px}
+.pron-play{width:36px;height:36px;flex:none;display:grid;place-items:center;border:1px solid var(--line-2);
+  border-radius:50%;color:var(--ink-2)}
+.pron-play svg{width:15px;height:15px;margin-left:2px}
+.pron-play:active{background:var(--bg-2);color:var(--accent)}
+.pron-play[disabled]{opacity:.3;pointer-events:none}
+.pron-mid{flex:1;min-width:0}
+.pron-lab{font-size:12.5px;color:var(--ink-3);font-variant-caps:small-caps;letter-spacing:.07em;font-weight:600}
+.pron-ms{font-size:14px;color:var(--ink-3);white-space:nowrap;font-variant-numeric:oldstyle-num}
+.pron-wave{width:100%;height:34px;display:block}
+/* the model has no waveform to show — only a measured length */
+.pron-trace{height:34px;border-bottom:1px solid var(--line);margin-bottom:0}
+.pron-trace.live{border-bottom-color:var(--accent)}
+.pron-note{font-size:14.5px;color:var(--ink-2);font-style:italic;min-height:1.5em;margin:14px 0 2px}
+.pron-foot{font-size:12.5px;color:var(--ink-3);margin-top:12px;font-style:italic}
+.btn[data-rec].on{background:var(--bad);color:var(--on-accent)}
+
 /* ===== misc ===== */
 .empty{text-align:center;padding:64px 20px;color:var(--ink-3)}
 .empty .em{margin:0 auto 18px;color:var(--line-2);display:flex;justify-content:center}

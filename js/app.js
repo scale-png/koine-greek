@@ -2,6 +2,8 @@ import {S} from './store.js';
 import {dueCount} from './srs.js';
 import * as V from './screens.js';
 import {I} from './icons.js';
+import {initVoices, speak, stopSpeaking} from './speech.js';
+import {openPron, closePron} from './pron.js';
 
 const app  = document.getElementById('app');
 const bar  = document.getElementById('topbar');
@@ -48,6 +50,8 @@ function paint(){
 
   app.innerHTML = view.html;
   app.scrollTop = 0; window.scrollTo(0,0);
+  /* leaving a screen stops its audio and releases the microphone */
+  stopSpeaking(); closePron();
   document.querySelectorAll('.popw').forEach(p=>p.remove());
 
   const due = dueCount();
@@ -70,6 +74,25 @@ function wireGlobal(root){
       if (location.hash === h) paint(); else location.hash = h;
     });
   });
+  /* Any element carrying data-say speaks its Greek; data-sayit opens the
+     record-and-compare panel. Wired once here so no screen has to know how
+     either works. */
+  root.querySelectorAll('[data-say]').forEach(b=>{
+    if (b.dataset.wired) return; b.dataset.wired = '1';
+    b.addEventListener('click', e=>{
+      e.preventDefault(); e.stopPropagation();
+      if (!S.settings.audio) return;
+      b.classList.add('speaking');
+      speak(b.dataset.say, {rate:S.settings.rate ?? 0.8, onEnd:()=>b.classList.remove('speaking')});
+    });
+  });
+  root.querySelectorAll('[data-sayit]').forEach(b=>{
+    if (b.dataset.wired) return; b.dataset.wired = '1';
+    b.addEventListener('click', e=>{
+      e.preventDefault(); e.stopPropagation();
+      openPron(b.dataset.sayit, b.dataset.sayitSub || '');
+    });
+  });
   root.querySelectorAll('[data-done]').forEach(b=>{
     if (b.dataset.wired) return; b.dataset.wired = '1';
     b.addEventListener('click', ()=>{ S.completeLesson(b.dataset.done, 0); paint(); });
@@ -81,6 +104,10 @@ addEventListener('hashchange', paint);
 document.documentElement.dataset.theme = S.settings.theme;
 if (!location.hash) location.hash = '#/learn';
 paint();
+
+/* The voice list arrives late in most browsers; repaint once it lands so the
+   speak buttons appear rather than being silently inert. */
+initVoices().then(v => { if (v) paint(); });
 
 // Offline support. Skipped on localhost so that development reloads are not
 // served from a stale cache.

@@ -1,4 +1,6 @@
-import {inline, esc} from './md.js';
+import {inline, esc, attr} from './md.js';
+import {canSpeak} from './speech.js';
+import {I} from './icons.js';
 import {PARADIGMS} from '../data/paradigms.js';
 import {LETTERS, DIPHTHONGS, IMPROPER} from '../data/alphabet.js';
 import {S} from './store.js';
@@ -35,7 +37,8 @@ function alphabetTable(){
     </div>
     <div class="alpha">${LETTERS.map(L=>`
       <div class="alpha-c">
-        <div class="l">${esc(L.u)} ${esc(L.l)}</div>
+        <div class="l">${esc(L.u)} ${esc(L.l)}${canSpeak() && S.settings.audio !== false
+          ? `<button class="say" data-say="${attr(L.l)}" aria-label="Hear ${attr(L.name)}">${I.speak}</button>` : ''}</div>
         <div class="nm">${esc(L.name)} <span class="dim">(${esc(L.tr)})</span></div>
         <div class="s">${esc(pron==='er'?L.er:L.koi)}</div>
         ${L.note?`<div class="s" style="margin-top:5px">${inline(L.note)}</div>`:''}
@@ -69,7 +72,8 @@ export function renderSections(sections){
       case 'ol':  return `<ol>${s.items.map(i=>`<li>${inline(i)}</li>`).join('')}</ol>`;
       case 'box': return `<div class="box ${esc(s.k)}"><div class="bt">${esc(({key:'Key point',warn:'Watch out',tip:'Study tip',hist:'Background'})[s.k]||s.k)}${s.title?' · '+esc(s.title):''}</div><p>${inline(s.x)}</p></div>`;
       case 'ex':  return `<div class="ex">${s.items.map(i=>`<div class="ex-item">
-                    <div class="g">${esc(i.gk)}</div>
+                    <div class="g">${esc(i.gk)}${canSpeak() && S.settings.audio !== false
+                      ? `<button class="say" data-say="${attr(i.gk)}" aria-label="Hear it">${I.speak}</button>` : ''}</div>
                     <div class="e">${inline(i.en)}</div>
                     ${i.note?`<div class="n">${inline(i.note)}</div>`:''}</div>`).join('')}</div>`;
       case 'par': return renderParadigm(s.id);

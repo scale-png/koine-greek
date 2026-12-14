@@ -7,6 +7,13 @@ export function esc(s){
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
 
+/* For values that go inside a quoted HTML attribute: esc() leaves quotes
+   alone, which is fine in text but breaks an attribute the moment a gloss
+   contains one ("vita", say). */
+export function attr(s){
+  return esc(s).replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
 export function inline(s){
   let out = esc(s);
   out = out.replace(GREEK, m => {
