@@ -368,3 +368,23 @@ hr.sep{border:none;border-top:1px solid var(--line);margin:30px 0}
 @media (min-width:720px){
   .wrap,.lesson-body,.drill{padding-left:32px;padding-right:32px}
 }
+
+/* ===== entry key ===== */
+/* A disclosure, not a card: a rule above it, a quiet line you can open, and
+   nothing boxed. Shut, it costs one line; open, it reads as body text. */
+.lexkey{margin:10px 0 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:0}
+.lexkey summary{list-style:none;cursor:pointer;padding:9px 0;font-size:13px;color:var(--ink-3);
+  font-variant-caps:small-caps;letter-spacing:.07em;font-feature-settings:"smcp" 1;
+  display:flex;align-items:center;gap:7px}
+.lexkey summary::-webkit-details-marker{display:none}
+.lexkey summary::before{content:'';width:5px;height:5px;flex:none;border-right:1px solid currentColor;
+  border-bottom:1px solid currentColor;transform:rotate(-45deg);transition:transform .15s;
+  margin-left:2px}
+.lexkey[open] summary::before{transform:rotate(45deg)}
+.lexkey[open] summary{color:var(--ink-2)}
+.lexkey-b{padding:2px 0 14px}
+.lexkey-b p{margin:0 0 9px;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+.lexkey-b p:last-child{margin-bottom:0}
+.lexkey-b p.dim{color:var(--ink-3)}
+.lexkey-b .gk{font-size:1.04em}

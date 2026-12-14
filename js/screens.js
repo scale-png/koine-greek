@@ -92,9 +92,26 @@ export function lessonScreen(id){
     mount(root, rerender){ bindPronToggle(root, rerender); }};
 }
 
+/* The citation form is lexicon convention, not something anyone guesses.
+   It is explained in u0l5, but the vocabulary lists arrive before that
+   lesson does, so the key travels with them — shut by default, because
+   it is noise once you know it. */
+const ENTRY_KEY = `<details class="lexkey">
+  <summary>How to read these entries</summary>
+  <div class="lexkey-b">
+    <p><span class="gk">θεός</span>, <span class="gk">-οῦ</span>, <span class="gk">ὁ</span> is three pieces of information, not one word.</p>
+    <p><b><span class="gk">θεός</span></b> — the form you look a word up under: nominative singular.</p>
+    <p><b><span class="gk">-οῦ</span></b> — how the genitive singular ends (<span class="gk">θεοῦ</span>). The genitive is printed because it exposes the stem, and the stem is what every other ending attaches to. <span class="gk">σάρξ</span> alone would never tell you its stem is <span class="gk">σαρκ-</span>; <span class="gk">σάρξ, σαρκός</span> does.</p>
+    <p><b><span class="gk">ὁ</span></b> — the article, which is how Greek states gender: <span class="gk">ὁ</span> masculine, <span class="gk">ἡ</span> feminine, <span class="gk">τό</span> neuter. Gender is a property of the word, not of its meaning, so it has to be learned with it.</p>
+    <p>Those three together are enough to inflect the noun. Learning only "<span class="gk">θεός</span> = God" leaves you unable to recognise it in any other case.</p>
+    <p class="dim">The rest of each entry is optional help: English words descended from it, and roughly how often it turns up in the New Testament, which is a fair guide to how much it is worth knowing cold.</p>
+  </div>
+</details>`;
+
 function vocabBlock(ids){
   const vs = ids.map(i=>VOCAB_BY_ID[i]).filter(Boolean);
   return `<h3>New vocabulary (${vs.length})</h3>
+    ${ENTRY_KEY}
     <div class="ex">${vs.map(v=>`<div class="ex-item">
       <div class="g">${esc(v.gk)}${corpusPill(v.corpus)}</div>
       <div class="e">${esc(v.gloss)}</div>
@@ -401,6 +418,7 @@ export function vocabRefScreen(){
             : (a,b)=>a.lex.localeCompare(b.lex,'el'));
     return `<div class="wrap">
       <input class="srch" placeholder="Search Greek or English…" value="${esc(q)}" data-q>
+      ${ENTRY_KEY}
       <div class="seg">
         <button data-sort="freq" class="${sort==='freq'?'on':''}">Frequency</button>
         <button data-sort="unit" class="${sort==='unit'?'on':''}">Unit</button>
