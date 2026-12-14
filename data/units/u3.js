@@ -1,0 +1,346 @@
+import {p,h,box,ex,par,tbl,ul,ol,wgt} from '../sec.js';
+
+export default {
+id:'u3', n:3, title:'The Present System',
+blurb:'Verbs: person, number, tense, voice, mood. Aspect is the idea that will reorganise everything you think you know about Greek tense.',
+lessons:[
+
+/* ===================== 3.1 ===================== */
+{id:'u3l1', title:'Verb anatomy and the present active indicative', min:36,
+ sections:[
+  h('Five pieces of information in one word'),
+  p('A Greek finite verb encodes five things simultaneously. Learn to name all five every time you parse, in this order, and parsing becomes mechanical rather than anxious.'),
+  tbl(['Category','Options','What it tells you'],
+   [['Person','1st, 2nd, 3rd','who'],
+    ['Number','singular, plural','how many'],
+    ['Tense','present, imperfect, future, aorist, perfect, pluperfect','chiefly *aspect*, and in the indicative also time'],
+    ['Voice','active, middle, passive','the subject’s relation to the action'],
+    ['Mood','indicative, subjunctive, imperative, optative (+ infinitive, participle)','the speaker’s portrayal of reality']],
+   'The five parsing categories'),
+  box('key','Say it in order','"Present active indicative, third person singular, of λύω." Always that order, always the lexical form at the end. This is the habit that gets you through participles later, when there are seven things to name.'),
+
+  h('How a present verb is built'),
+  p('The present active indicative is stem + connecting vowel + personal ending. The connecting vowel is **ο** before μ or ν, and **ε** everywhere else — a purely phonetic rule you will stop noticing within a week.'),
+  par('luo-pai'),
+  p('Pull it apart: λύ-ο-μεν is stem + ο + μεν. λύ-ε-τε is stem + ε + τε. The first and third persons singular have been worn down by sound change (λύω from an original λύ-ο-μι; λύει from λύ-ε-σι), which is why they look less tidy. Everything else is transparent.'),
+  box('tip','You do not need a subject pronoun','λύομεν already says "we loose". Greek does not need ἡμεῖς, and when a pronoun does appear it is for emphasis. A Greek verb is a complete sentence.'),
+
+  h('What "present tense" actually means'),
+  p('Here is the idea that separates people who can read Greek from people who can decode it. Greek tense primarily encodes **aspect** — how the speaker chooses to portray the action — and only secondarily, and only in the indicative, time.'),
+  ul([
+    '**Imperfective aspect** (present, imperfect): the action viewed from *inside*, as in progress, unfolding, repeated. The camera is in the middle of it.',
+    '**Perfective aspect** (aorist): the action viewed from *outside*, as a whole, a single point on the map. Says nothing about duration.',
+    '**Stative aspect** (perfect, pluperfect): a state of affairs resulting from a prior action.',
+  ]),
+  p('So the present tense does not mean "happening right now". It means the speaker has chosen to portray the action as ongoing. In a narrative it can refer to the past (the "historical present", which Mark uses constantly), and with certain verbs it refers to the future.'),
+  ex([
+    {gk:'πιστεύω', en:'I believe / I am believing', note:'progressive'},
+    {gk:'καὶ λέγει αὐτοῖς', en:'and he says to them', note:'historical present in a past narrative — Mark does this about 150 times. English translations quietly change it to "said".'},
+    {gk:'ἔρχεται ὁ ἰσχυρότερός μου', en:'the one stronger than I is coming', note:'future reference with a present form'},
+    {gk:'οὐ κλέπτεις;', en:'Do you steal? / Are you in the habit of stealing?', note:'customary present'},
+  ]),
+  box('warn','Unlearn this now','"Present tense means continuous action" is a half-truth that gets over-preached. The present portrays action as imperfective; whether the action was actually long or repeated is a matter of the verb’s meaning and the context, not of the tense itself. Do not build an argument on the mere fact that a verb is present.'),
+
+  h('Practice'),
+  ex([
+    {gk:'βλέπομεν τὸν κύριον.', en:'We see the Lord.'},
+    {gk:'γράφει τοὺς λόγους.', en:'He writes the words.'},
+    {gk:'ἀκούετε τῆς φωνῆς;', en:'Do you hear the voice?', note:'ἀκούω + genitive; the ; is a question mark.'},
+    {gk:'οὐ πιστεύουσιν τῷ θεῷ.', en:'They do not believe God.'},
+  ]),
+ ],
+ vocab:['luo','lego','blepo','akouo','grapho','echo','pempo','ginosko','didasko','meno'],
+ drills:[{kind:'vocab'},{kind:'form', paradigm:'luo-pai'},{kind:'parse', paradigms:['luo-pai','eimi-pres']},
+   {kind:'translate', items:[
+     {gk:'βλέπομεν τὸν κύριον.', en:'We see the Lord.'},
+     {gk:'γράφεις τοὺς λόγους.', en:'You write the words.'},
+     {gk:'οὐ γινώσκουσιν τὸν θεόν.', en:'They do not know God.'},
+   ]}],
+ check:[
+  {q:'Greek tense primarily encodes…', opts:['time','aspect','voice'], a:1, why:'Aspect — the author’s portrayal of the action. Time is secondary and present only in the indicative.'},
+  {q:'What is the historical present?', opts:['A present-tense verb narrating past events','A verb with no augment','An archaic form'], a:0, why:'Mark uses it constantly for vividness; English translations usually convert it to past.'},
+  {q:'Why does Greek rarely need subject pronouns?', opts:['They were lost in transmission','The personal ending already names the subject','Pronouns are impolite'], a:1, why:'The ending carries person and number, so an explicit pronoun is emphatic.'},
+ ]},
+
+/* ===================== 3.2 ===================== */
+{id:'u3l2', title:'Middle and passive: the voice English does not have', min:34,
+ sections:[
+  h('Three voices'),
+  p('English has two voices: active ("I loose") and passive ("I am loosed"). Greek has three. The extra one, the **middle**, portrays the subject as acting *with reference to itself* — on itself, for itself, in its own interest, or simply as personally involved. English has no grammatical equivalent and must paraphrase.'),
+  tbl(['Voice','Subject is…','λύω','Rough English'],
+   [['Active','the doer','λύω','I loose'],
+    ['Middle','doer and interested party','λύομαι','I loose for myself'],
+    ['Passive','the recipient','λύομαι','I am being loosed']],
+   'The three voices'),
+  box('warn','They look identical','In the present and the imperfect, the middle and the passive share one set of forms. Only context tells you which. In the future and aorist they diverge and have separate forms. This is not a difficulty to be solved; it is a fact to be absorbed.'),
+  par('luo-pmp'),
+  p('The endings themselves — -μαι, -σαι, -ται, -μεθα, -σθε, -νται — are worth memorising as a block, because they recur in every middle/passive form in the language, in every tense and mood. The second singular λύῃ is contracted from λύε-σαι: the σ dropped between vowels and the rest ran together.'),
+
+  h('The middle in practice'),
+  ex([
+    {gk:'λούω', en:'I wash (something)', note:'active'},
+    {gk:'λούομαι', en:'I wash myself, I bathe', note:'middle — direct reflexive'},
+    {gk:'αἱρέω', en:'I take', note:'active'},
+    {gk:'αἱροῦμαι', en:'I choose', note:'middle — I take for myself. The meaning shift is real and lexical.'},
+    {gk:'ἅπτω', en:'I kindle', note:'active'},
+    {gk:'ἅπτομαι', en:'I touch, take hold of', note:'middle'},
+    {gk:'ἀπεκρίθη', en:'he answered', note:'This one is passive in form, middle in meaning — see deponents below.'},
+  ]),
+  box('key','Do not over-read the middle','Preachers sometimes claim a middle means "he did it to himself, emphatically". Often the middle is simply the voice that verb uses, with no reflexive force at all. Ask first whether the verb has an active form in use. If it does not, the middle is just how the verb is spelled.'),
+
+  h('Deponent verbs'),
+  p('A **deponent** verb has middle or passive form but active meaning. The traditional explanation is that it "laid aside" (*deponere*) its active voice. Many of the most frequent verbs in Koine are deponent, and you must learn them as deponent from the start.'),
+  ul([
+    'ἔρχομαι — I come, I go',
+    'γίνομαι — I become, I happen',
+    'ἀποκρίνομαι — I answer',
+    'πορεύομαι — I travel, I go',
+    'δύναμαι — I am able',
+    'ἐργάζομαι — I work',
+    'προσεύχομαι — I pray',
+    'ἄρχομαι — I begin',
+  ]),
+  box('hist','A quarrel worth knowing about','Modern Greek linguists increasingly reject the category "deponent" altogether. Their argument: Greek middle forms encode *subject-affectedness*, and verbs like ἔρχομαι, γίνομαι and φοβέομαι are middle because coming, becoming and fearing are genuinely things that happen *to* the subject. On this view there is nothing defective about them and nothing was laid aside. The older grammars say deponent; the newer ones say middle-only. Both describe the same forms, and you will meet both terms.'),
+
+  h('The passive and its agent'),
+  p('A passive verb may name who or what did the action, and Greek distinguishes the kinds of agent carefully.'),
+  ex([
+    {gk:'ὑπὸ τοῦ κυρίου', en:'by the Lord', note:'ὑπό + genitive — the personal agent'},
+    {gk:'διὰ τοῦ προφήτου', en:'through the prophet', note:'διά + genitive — the intermediate agent'},
+    {gk:'τῷ λόγῳ', en:'by the word', note:'bare dative — the impersonal means'},
+  ]),
+  p('And very often the agent is left out entirely. When the suppressed agent is obviously God, the construction is traditionally called the **divine passive**: "blessed are those who mourn, for they shall be comforted" — comforted by whom is not said, and does not need to be.'),
+ ],
+ vocab:['erchomai','ginomai','apokrinomai','poreuomai','dynamai','ergazomai','lambano','eurisko'],
+ drills:[{kind:'vocab'},{kind:'form', paradigm:'luo-pmp'},{kind:'parse', paradigms:['luo-pmp','luo-pai']},
+   {kind:'translate', items:[
+     {gk:'ἔρχεται ὁ κύριος.', en:'The Lord is coming.', hint:'deponent — middle form, active meaning'},
+     {gk:'λύεται ὑπὸ τοῦ ἀνθρώπου.', en:'He is being loosed by the man.'},
+     {gk:'οὐ δυνάμεθα.', en:'We are not able.'},
+   ]}],
+ check:[
+  {q:'In the present tense, middle and passive forms are…', opts:['completely distinct','identical','distinguished by accent'], a:1, why:'They share one set of endings in the present and imperfect; they separate in the future and aorist.'},
+  {q:'A deponent verb is one that…', opts:['has no present tense','has middle/passive form with active meaning','takes the genitive'], a:1, why:'ἔρχομαι, γίνομαι, ἀποκρίνομαι and many other very common verbs.'},
+  {q:'The "divine passive" refers to…', opts:['a passive used of God as subject','a passive whose unstated agent is God','the aorist passive'], a:1, why:'The agent is suppressed out of reverence or convention.'},
+ ]},
+
+/* ===================== 3.3 ===================== */
+{id:'u3l3', title:'Contract verbs', min:32,
+ sections:[
+  h('Why some verbs look mangled'),
+  p('Verbs whose stem ends in α, ε or ο hit a problem: that vowel collides with the connecting vowel of the ending, and Greek resolves the collision by **contracting** the two into one. The rules are regular, and once you know them you can un-contract any form you meet.'),
+  p('The lexicon lists these verbs in their *uncontracted* form — ἀγαπάω, ποιέω, πληρόω — because that shows the stem vowel. But they never appear uncontracted in a real text. ἀγαπάω is a dictionary fiction; what you will read is ἀγαπῶ.'),
+  box('key','The contraction rules','Memorise these six and you can do all of them.\n• Two like sounds give the long version: ε+ε→ει, ο+ο→ου.\n• An o-sound always wins: anything + ο/ω → ω or ου.\n• Otherwise the first vowel wins: α+ε→ᾱ, ε+α→η.\n• An ι in the ending survives as an iota subscript.'),
+  par('contract-ao'),
+  par('contract-eo'),
+  par('contract-oo'),
+
+  h('How to recognise them'),
+  p('You will never have to contract from scratch while reading — you have to *decontract*. The practical signals:'),
+  ul([
+    'A circumflex on the ending where you expected none: ἀγαπῶ, ποιῶ, πληρῶ. A first person singular ending in -ῶ is always a contract verb.',
+    'ᾷ, ᾶτε, ῶσι → α-contract.',
+    'εῖς, εῖ, οῦμεν, εῖτε, οῦσι → ε-contract.',
+    'οῖς, οῖ, οῦμεν, οῦτε, οῦσι → ο-contract.',
+  ]),
+  box('tip','The ε-contract shortcut','ε-contract verbs are by far the most numerous — ποιέω, λαλέω, ζητέω, καλέω, μαρτυρέω, ἀκολουθέω, θεωρέω, φοβέομαι and hundreds more. If you learn only one set properly, learn this one. The pattern ποιῶ, ποιεῖς, ποιεῖ, ποιοῦμεν, ποιεῖτε, ποιοῦσι repays itself a hundred times.'),
+
+  h('Lengthening outside the present'),
+  p('Here is the useful part. Contraction only happens in the present and imperfect, where the stem vowel meets a connecting vowel. Everywhere else — future, aorist, perfect — the stem vowel simply **lengthens** before the tense marker, and the verb becomes completely regular.'),
+  tbl(['Verb','Present','Future','Aorist'],
+   [['ἀγαπάω','ἀγαπῶ','ἀγαπήσω','ἠγάπησα'],
+    ['ποιέω','ποιῶ','ποιήσω','ἐποίησα'],
+    ['πληρόω','πληρῶ','πληρώσω','ἐπλήρωσα'],
+    ['λαλέω','λαλῶ','λαλήσω','ἐλάλησα']],
+   'α and ε lengthen to η, ο lengthens to ω'),
+  p('So the hard part of a contract verb is confined to two tenses. ἐποίησεν in Genesis 1:1 — "he made" — is a perfectly ordinary first aorist, because the stem vowel has lengthened to η and nothing is contracting.'),
+  ex([
+    {gk:'ἀγαπῶμεν ἀλλήλους.', en:'Let us love one another. / We love one another.', note:'Identical in form to the subjunctive — context decides.'},
+    {gk:'τί ποιεῖτε;', en:'What are you doing?'},
+    {gk:'λαλεῖ τοῖς ὄχλοις.', en:'He speaks to the crowds.'},
+    {gk:'ζητεῖτε καὶ εὑρήσετε.', en:'Seek and you will find.'},
+  ]),
+ ],
+ vocab:['agapao','poieo','laleo','zeteo','kaleo','teleo','pleroo','phaneroo'],
+ drills:[{kind:'vocab'},{kind:'form', paradigm:'contract-eo'},{kind:'parse', paradigms:['contract-ao','contract-eo','contract-oo']},
+   {kind:'translate', items:[
+     {gk:'ἀγαπῶ τὸν θεόν.', en:'I love God.'},
+     {gk:'τί ποιεῖς;', en:'What are you doing?'},
+     {gk:'λαλοῦμεν τὴν ἀλήθειαν.', en:'We speak the truth.'},
+   ]}],
+ check:[
+  {q:'Why does the lexicon list ἀγαπάω when texts read ἀγαπῶ?', opts:['An error','The uncontracted form shows the stem vowel','They are different verbs'], a:1, why:'You need the stem vowel to know which contraction pattern applies.'},
+  {q:'What happens to the stem vowel of ποιέω in the aorist?', opts:['It contracts','It lengthens to η: ἐποίησα','It drops out'], a:1, why:'Outside the present system there is nothing to contract with, so the vowel simply lengthens.'},
+  {q:'A first person singular verb ending in -ῶ indicates…', opts:['a contract verb','a passive','a subjunctive'], a:0, why:'The circumflex is the trace of the contraction.'},
+ ]},
+
+/* ===================== 3.4 ===================== */
+{id:'u3l4', title:'The imperfect, and what an augment is', min:34,
+ sections:[
+  h('Past imperfective'),
+  p('The imperfect is the present\'s past-tense twin: same imperfective aspect, shifted into past time. It portrays an action in the past as *in progress*, *repeated*, or *attempted*. It is the tense of background and description, where the aorist is the tense of event.'),
+  par('luo-iai'),
+  par('luo-imp'),
+  p('Two changes from the present. In front, the **augment** ἐ-. Behind, a different set of personal endings, called **secondary** endings, which are used by every past tense in the indicative.'),
+
+  h('The augment'),
+  p('The augment is the past-time marker of the indicative mood, and three facts about it matter.'),
+  ol([
+    'A verb beginning with a consonant simply prefixes ἐ-: λύω → ἔλυον.',
+    'A verb beginning with a vowel **lengthens** that vowel instead. ἀκούω → ἤκουον; ἐγείρω → ἤγειρον; ὁράω → ἑώρων. α and ε both go to η, ο goes to ω, and ι and υ lengthen invisibly.',
+    'A compound verb augments **between** the prefix and the stem, not at the front. ἀποστέλλω → ἀπέστελλον, not *ἠποστέλλον*. The prefix\'s final vowel usually drops.',
+  ]),
+  box('key','The one fact to carry away','The augment appears only in the **indicative**. There is no augment on a subjunctive, imperative, infinitive or participle, in any tense. So if you see an augment, you are looking at an indicative; and when you are told an aorist participle has no augment, that is not an exception but the rule.'),
+  tbl(['Present','Imperfect','What happened'],
+   [['λύω','ἔλυον','consonant: prefix ἐ-'],
+    ['ἀκούω','ἤκουον','α lengthens to η'],
+    ['ἐγείρω','ἤγειρον','ε lengthens to η'],
+    ['ἔχω','εἶχον','irregular — learn it'],
+    ['θέλω','ἤθελον','irregular'],
+    ['ἀποστέλλω','ἀπέστελλον','augment inside the compound'],
+    ['περιπατέω','περιεπάτουν','same, with contraction']],
+   'Augment patterns'),
+
+  h('The flavours of the imperfect'),
+  p('Because the imperfect only says "past + in progress", context supplies the particular shade, and there are four worth recognising by name.'),
+  ul([
+    '**Progressive** — "he was teaching". The default.',
+    '**Customary / iterative** — "he used to teach", "he would teach repeatedly".',
+    '**Inceptive** — "he began to teach". Very common at the start of a scene.',
+    '**Conative** — "he was trying to teach", "he attempted". The action is portrayed as under way but not achieved, and this is a real and frequently missed sense.',
+  ]),
+  ex([
+    {gk:'ἐδίδασκεν αὐτούς.', en:'He was teaching them. / He began to teach them.'},
+    {gk:'ἤρχοντο πρὸς αὐτόν.', en:'They kept coming to him.', note:'iterative'},
+    {gk:'ἔπειθεν αὐτούς.', en:'He was trying to persuade them.', note:'conative — he was not necessarily succeeding'},
+    {gk:'ἐκεῖ ἦν ὁ Ἰησοῦς.', en:'Jesus was there.', note:'εἰμί has only an imperfect for past time; it has no aorist.'},
+  ]),
+  box('tip','How narrative actually works','In Greek narrative the aorist carries the storyline forward and the imperfect fills in around it: setting, description, repeated background action, and the words of speakers. When you meet a run of imperfects, the author is not advancing the plot — he is painting the scene. Noticing this changes how a Gospel pericope reads.'),
+ ],
+ vocab:['ago','sozo','krino','thelo','ballo','egeiro'],
+ drills:[{kind:'vocab'},{kind:'form', paradigm:'luo-iai'},{kind:'parse', paradigms:['luo-iai','luo-pai','eimi-impf']},
+   {kind:'translate', items:[
+     {gk:'ἐδίδασκεν τοὺς μαθητάς.', en:'He was teaching the disciples.'},
+     {gk:'ἠκούομεν τῆς φωνῆς.', en:'We were hearing the voice.'},
+     {gk:'ἀπέστελλεν τοὺς ἀδελφούς.', en:'He was sending the brothers.', hint:'compound verb — the augment is inside'},
+   ]}],
+ check:[
+  {q:'Where does the augment go in ἀποστέλλω?', opts:['At the front: ἠποστέλλον','Between prefix and stem: ἀπέστελλον','Nowhere'], a:1, why:'Compound verbs augment the verbal stem, not the prepositional prefix.'},
+  {q:'The augment appears in which mood(s)?', opts:['All moods','The indicative only','Indicative and subjunctive'], a:1, why:'This single fact resolves a great deal of later confusion about participles and subjunctives.'},
+  {q:'ἔπειθεν αὐτούς could mean…', opts:['he persuaded them','he was trying to persuade them','he will persuade them'], a:1, why:'The conative imperfect portrays an attempt in progress, not an accomplished result.'},
+ ]},
+
+/* ===================== 3.5 ===================== */
+{id:'u3l5', title:'Questions, negation, and reading narrative', min:30,
+ sections:[
+  h('Two words for "not"'),
+  p('Greek chooses its negative according to mood. **οὐ** negates the indicative — statements of fact. **μή** negates everything else — subjunctive, imperative, infinitive, participle. This is not stylistic; it is grammatical, and the choice of negative is itself a clue to the mood of a verb you are unsure about.'),
+  tbl(['Negative','Used with','Example'],
+   [['οὐ, οὐκ, οὐχ','indicative','οὐκ ἔστιν ὧδε — he is not here'],
+    ['μή','all other moods','μὴ φοβοῦ — do not be afraid'],
+    ['οὐ μή','subjunctive','οὐ μὴ εἰσέλθῃ — he will certainly not enter']],
+   'The negatives'),
+  box('key','οὐ μή is emphatic, not a double negative','In Greek, piling up negatives *strengthens* the negation rather than cancelling it. οὐ μή plus an aorist subjunctive is the strongest denial the language has: "it absolutely will not happen". Similarly οὐκ … οὐδείς means "not … anyone at all", not "someone".'),
+
+  h('Asking questions'),
+  p('A question can be marked in three ways, and the third is the useful one.'),
+  ol([
+    'By an interrogative word: τίς (who), τί (what, why), ποῦ (where), πῶς (how), πότε (when), διὰ τί (why).',
+    'By the question mark alone (;), with no other change — word order does not shift the way it does in English.',
+    'By the negative chosen, which tells you the *answer the speaker expects*.',
+  ]),
+  box('key','The expected-answer rule','A question introduced by **οὐ** expects the answer **yes**. A question introduced by **μή** expects the answer **no**. English has to render this with tag questions or tone of voice, and translations usually lose it entirely.'),
+  ex([
+    {gk:'οὐκ οἴδατε;', en:'You know, don’t you?', note:'οὐ — expects yes'},
+    {gk:'μὴ πάντες ἀπόστολοι;', en:'Not all are apostles, are they?', note:'μή — expects no. 1 Corinthians 12:29, a run of six such questions.'},
+    {gk:'μή τι ἐγώ εἰμι, κύριε;', en:'It isn’t me, is it, Lord?', note:'Matthew 26:22. The disciples ask with μή — they expect the answer no.'},
+    {gk:'τί με λέγεις ἀγαθόν;', en:'Why do you call me good?'},
+  ]),
+
+  h('More deponents, and verbs that take odd cases'),
+  p('Before the reading, a handful of high-frequency verbs whose construction you simply have to know.'),
+  ul([
+    'ἀκούω + genitive of person, accusative of thing.',
+    'πιστεύω + dative = believe a person; + εἰς and accusative = entrust oneself to.',
+    'ἀκολουθέω + dative = follow someone.',
+    'προσκυνέω + dative or accusative = worship, prostrate oneself before.',
+    'ἄρχομαι + infinitive = begin to do something. Extremely common in Mark.',
+    'δύναμαι + infinitive = be able to do something.',
+  ]),
+
+  h('Reading Mark 1:1–4'),
+  p('Mark\'s Greek is the roughest in the New Testament and the best place to start reading narrative. Watch for three things:'),
+  ol([
+    'γέγραπται — a perfect passive, "it stands written". You have not formally met the perfect yet; note the reduplication γε- and accept the meaning for now.',
+    'The participles ὁ βαπτίζων and κηρύσσων in verse 4. Article plus participle: "the one baptising".',
+    'The sheer number of clauses joined by καί, and the shortness of the sentences. This is spoken Greek written down.',
+  ]),
+ ],
+ vocab:['ou','me','tis_int','akoloutheo','pneuma','sarx'],
+ reading:'mark1',
+ drills:[{kind:'vocab'},{kind:'parse', paradigms:['luo-pai','luo-iai','luo-pmp','contract-eo']},
+   {kind:'translate', items:[
+     {gk:'οὐκ οἴδατε;', en:'You know, don’t you?', hint:'οὐ expects yes'},
+     {gk:'μὴ πάντες ἀπόστολοι;', en:'Not all are apostles, are they?', hint:'μή expects no'},
+     {gk:'οὐ μὴ εἰσέλθῃ εἰς τὴν βασιλείαν.', en:'He will certainly not enter the kingdom.'},
+     {gk:'ἀκολουθοῦσιν αὐτῷ.', en:'They follow him.', hint:'ἀκολουθέω takes the dative'},
+   ]}],
+ check:[
+  {q:'μὴ πάντες ἀπόστολοι; expects what answer?', opts:['Yes','No','Either'], a:1, why:'A question with μή expects a negative answer.'},
+  {q:'οὐ μή + aorist subjunctive means…', opts:['a cancelled negative, so positive','the strongest possible denial','a question'], a:1, why:'Greek negatives reinforce rather than cancel.'},
+  {q:'Which negative goes with the imperative?', opts:['οὐ','μή','either'], a:1, why:'οὐ is for the indicative; μή for everything else.'},
+ ]},
+
+/* ===================== 3.6 ===================== */
+{id:'u3l6', title:'Consolidation: the whole present system', min:30,
+ sections:[
+  h('What you can now parse'),
+  p('You have the entire present system: present and imperfect, active and middle/passive, regular and contract. That is four paradigms of six forms each for a regular verb, and you can produce any of them. Before moving to the past tenses, consolidate — because everything that follows is built on these endings.'),
+  par('luo-pai'),
+  par('luo-pmp'),
+  par('luo-iai'),
+  par('luo-imp'),
+
+  h('The two sets of endings'),
+  p('Strip the stems away and what remains is two sets of personal endings, which reappear throughout the verbal system.'),
+  tbl(['Person','Primary active','Primary mid/pass','Secondary active','Secondary mid/pass'],
+   [['1 sg','-ω','-μαι','-ν','-μην'],
+    ['2 sg','-εις','-σαι (→ -ῃ)','-ς','-σο (→ -ου)'],
+    ['3 sg','-ει','-ται','-(ν)','-το'],
+    ['1 pl','-μεν','-μεθα','-μεν','-μεθα'],
+    ['2 pl','-τε','-σθε','-τε','-σθε'],
+    ['3 pl','-ουσι(ν)','-νται','-ν / -σαν','-ντο']],
+   'The personal endings'),
+  box('key','Primary and secondary','Primary endings go on tenses that are not past: present, future, perfect. Secondary endings go on the past tenses of the indicative: imperfect, aorist, pluperfect. Learn which family an ending belongs to and you have halved the number of guesses you need to make when parsing.'),
+
+  h('A parsing routine'),
+  p('When you meet an unfamiliar verb form, work through this in order. Doing it consciously for a few weeks makes it automatic for good.'),
+  ol([
+    'Is there an **augment** (ἐ-, or a lengthened initial vowel)? If yes: past tense, indicative mood.',
+    'Is there **reduplication** (a repeated initial consonant plus ε)? If yes: perfect or pluperfect.',
+    'What **tense marker** sits between stem and ending? σ → future or first aorist. θη → aorist passive. κ → perfect active. Nothing → present, imperfect or second aorist.',
+    'Which **ending family**? -μαι/-ται/-νται → middle/passive, primary. -μην/-το/-ντο → middle/passive, secondary.',
+    'Only now identify the **lexical form** and the meaning.',
+  ]),
+  box('tip','Why the routine matters','Beginners try to recognise whole forms, which works until the forms outnumber their memory — around week six. Readers decompose. The routine above is what a fluent reader does unconsciously, and you can do it consciously long before it becomes a reflex.'),
+
+  h('Mixed practice'),
+  ex([
+    {gk:'ἐλύοντο', en:'they were being loosed', note:'augment + secondary mid/pass -ντο → imperfect middle/passive'},
+    {gk:'ποιοῦσιν', en:'they do / they are doing', note:'ε-contract, primary active 3 pl'},
+    {gk:'ἠκούετε', en:'you were hearing', note:'lengthened initial vowel = augment; secondary active 2 pl'},
+    {gk:'ἔρχεται', en:'he comes', note:'deponent; primary mid/pass 3 sg'},
+    {gk:'ἐγίνετο', en:'it was happening', note:'augment + deponent + secondary mid/pass'},
+    {gk:'ἀγαπᾷ', en:'he loves', note:'α-contract 3 sg'},
+  ]),
+ ],
+ vocab:['pempo','meno','didasko','ergazomai','eurisko','krino'],
+ drills:[{kind:'vocab'},{kind:'parse', paradigms:['luo-pai','luo-pmp','luo-iai','luo-imp','contract-eo','contract-ao','eimi-pres','eimi-impf']},
+   {kind:'form', paradigm:'luo-imp'}],
+ check:[
+  {q:'An augment on a verb tells you two things:', opts:['past time and indicative mood','perfect aspect and active voice','passive voice and plural'], a:0, why:'The augment is the past-time marker and occurs only in the indicative.'},
+  {q:'Endings in -μην, -το, -ντο are…', opts:['primary middle/passive','secondary middle/passive','primary active'], a:1, why:'Secondary endings mark the past tenses of the indicative.'},
+  {q:'What should you identify LAST when parsing?', opts:['The augment','The lexical form and meaning','The ending'], a:1, why:'Decompose the morphology first; meaning is the conclusion, not the starting point.'},
+ ]},
+
+]};
