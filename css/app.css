@@ -294,12 +294,15 @@ td:first-child{color:var(--ink-2)}
 .pill:before{content:"· "}
 .pill.lxx{color:var(--info)}
 .pill.patr{color:var(--accent)}
+.pill.lit{color:var(--good)}
 
 .seg{display:flex;background:none;border-radius:0;padding:0;margin:16px 0;gap:0;
   border-bottom:1px solid var(--line)}
 .seg button{flex:1;padding:10px 4px;border-radius:0;font-size:14px;color:var(--ink-3);font-weight:500;
   border-bottom:2px solid transparent;margin-bottom:-1px}
 .seg button.on{background:none;color:var(--ink);border-bottom-color:var(--accent);box-shadow:none}
+/* three schemes do not fit at 14px in small caps on a narrow phone */
+.seg-3 button{font-size:13px;padding:10px 2px;letter-spacing:.04em}
 
 /* ===== voice ===== */
 /* A speak button is a margin mark, not a control: it sits quietly beside the

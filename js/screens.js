@@ -283,7 +283,7 @@ export function readListScreen(){
       <div class="xs" style="color:var(--accent)">${esc(p.ref)}${corpusPill(p.corpus)}</div>
       <div style="font-size:16px;font-weight:600;margin-top:3px">${esc(p.title)}</div>
       <div class="small dim">${inline(p.blurb)}</div>
-      <div class="small dim" style="margin-top:6px">Unit ${p.unit} · ${p.verses.length} verses</div>
+      <div class="small dim" style="margin-top:6px">Unit ${p.unit} · ${p.verses.length} ${p.verses.length===1?'passage':'verses'}</div>
     </button>`).join('')}
   </div>`};
 }
@@ -299,7 +299,7 @@ export function readScreen(id){
       <div class="seg"><button data-en="0" class="${showEn?'':'on'}">Greek only</button><button data-en="1" class="${showEn?'on':''}">With English</button></div>
       ${p.verses.map((v,vi)=>`<div class="rd-verse">
         <div class="rd-head">
-          <div class="rd-n">${esc(p.ref.split(':')[0].trim())}:${v.n}</div>
+          <div class="rd-n">${esc(v.label || `${p.ref.split(':')[0].trim()}:${v.n}`)}</div>
           ${audioOn()?`<button class="say" data-verse="${vi}" aria-label="Hear this verse">${I.speak}</button>`:''}
         </div>
         <div class="rd-gk">${v.words.map((w,wi)=>
@@ -371,7 +371,7 @@ export function refScreen(){
       <div class="small dim">${PARADIGM_LIST.length} tables — nouns, verbs, participles, pronouns</div></button>
     <button class="card tight" style="width:100%;text-align:left;display:block" data-go="#/ref/alphabet">
       <div style="font-size:16px;font-weight:600">Alphabet and sounds</div>
-      <div class="small dim">Letters, diphthongs, breathings, both pronunciations</div></button>
+      <div class="small dim">Letters, diphthongs, breathings, all three pronunciations</div></button>
     <hr class="sep">
     <div class="xs">Your memory</div>
     <div class="stat">
@@ -452,6 +452,7 @@ export function alphabetRefScreen(){
     ${renderSections([{t:'wgt',name:'alphabet-table'},{t:'h',x:'Diphthongs'},{t:'wgt',name:'diphthong-table'}])}
     <h3>Breathings</h3>
     <p>Every word beginning with a vowel carries a breathing. The smooth breathing (ἀ) means nothing; the rough breathing (ἁ) adds an h. Initial υ and initial ρ are always rough.</p>
+    ${S.settings.pron==='byz' ? `<p class="small muted">In the Byzantine pronunciation the h went silent centuries ago, so ἁ and ἀ sound alike and you read the mark without sounding it. Keep writing it: it still distinguishes words on the page, and it is what the other two schemes voice.</p>` : ''}
     <h3>Punctuation</h3>
     <p>A Greek <strong>;</strong> is a question mark. The raised dot <strong>·</strong> does the work of our semicolon or colon.</p>
   </div>`;
@@ -467,9 +468,12 @@ export function settingsScreen(){
     <div class="seg"><button data-th="light" class="${th==='light'?'on':''}">Paper</button>
       <button data-th="dark" class="${th==='dark'?'on':''}">Lamp</button></div>
     <div class="xs" style="margin-top:18px">Pronunciation</div>
-    <div class="seg"><button data-pr="er" class="${pr==='er'?'on':''}">Erasmian</button>
-      <button data-pr="koi" class="${pr==='koi'?'on':''}">Restored Koine</button></div>
-    <p class="small muted">Erasmian gives every letter a distinct sound, which helps while you are learning to spell. Restored Koine is closer to how first-century speakers actually sounded.</p>
+    <div class="seg seg-3"><button data-pr="er" class="${pr==='er'?'on':''}">Erasmian</button>
+      <button data-pr="koi" class="${pr==='koi'?'on':''}">Restored</button>
+      <button data-pr="byz" class="${pr==='byz'?'on':''}">Byzantine</button></div>
+    <p class="small muted"><b>Erasmian</b> gives every written letter its own sound, which helps while you are learning to spell. It is the classroom standard in most Western seminaries, and no one has ever spoken it.</p>
+    <p class="small muted"><b>Restored</b> is a reconstruction of first-century speech, argued from misspellings in papyri and transliterations into Latin and Coptic.</p>
+    <p class="small muted"><b>Byzantine</b>, also called ecclesiastical, is how Greek is read and chanted in the Orthodox Church, and is the same as the Greek a Greek speaker uses today. If you are heading for an Orthodox chapel or a Greek parish, this is the one you will hear — and the one your device&rsquo;s voice already speaks.</p>
 
     <hr class="sep">
     <div class="xs">Voice</div>
@@ -480,7 +484,9 @@ export function settingsScreen(){
       <div class="seg">${[['0.65','Slow'],['0.8','Steady'],['1','Natural']].map(([v,l])=>
         `<button data-rate="${v}" class="${String(S.settings.rate ?? 0.8)===v?'on':''}">${l}</button>`).join('')}</div>
       <p class="small muted">Your device reads the Greek with <b>${esc(voiceName()||'its Greek voice')}</b>, offline. Tap the speaker beside any Greek to hear it; in a text, each word lights up as it is read.</p>
-      <p class="small muted">One thing to know: this is a <b>modern</b> Greek voice, the only kind a phone ships. Modern Greek descends from Koine, so it is a fair guide to the restored pronunciation — but it is not Erasmian. It says <span class="gk">β</span> as <i>v</i> and <span class="gk">η</span> as <i>i</i>, where Erasmian says <i>b</i> and a long <i>e</i>. Use it for rhythm, stress and vowel length; trust the lessons for the consonants.</p>
+      ${pr==='byz'
+        ? `<p class="small muted">You have Byzantine selected, which is what this voice speaks. A modern Greek voice <i>is</i> the ecclesiastical pronunciation — the same <span class="gk">β</span> as <i>v</i>, the same <span class="gk">η ι υ ει οι</span> all landing on <i>ee</i>. For once the device and the scheme agree, so trust what you hear.</p>`
+        : `<p class="small muted">One thing to know: this is a <b>modern</b> Greek voice, the only kind a phone ships, and it reads everything in the Byzantine pronunciation. That does not match the scheme you have selected. It says <span class="gk">β</span> as <i>v</i> and <span class="gk">η</span> as <i>ee</i>, where Erasmian says <i>b</i> and a long <i>e</i>. Use it for rhythm, stress and word shape; trust the alphabet table for the consonants.</p>`}
       <p class="small muted">“Say it” records you and plays the two back in turn, with your waveform and both durations. It deliberately gives no score: nothing on a phone can grade a phoneme offline, and a made-up number would teach you the wrong thing. Recordings stay on the device and are dropped when you close the panel.</p>
     ` : `<p class="small muted">This device has no Greek voice installed, so audio is off. On iPhone and iPad, add one under Settings → Accessibility → Spoken Content → Voices → Greek, then reopen this app.</p>`}
 

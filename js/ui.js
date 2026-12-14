@@ -2,7 +2,7 @@ import {inline, esc, attr} from './md.js';
 import {canSpeak} from './speech.js';
 import {I} from './icons.js';
 import {PARADIGMS} from '../data/paradigms.js';
-import {LETTERS, DIPHTHONGS, IMPROPER} from '../data/alphabet.js';
+import {LETTERS, DIPHTHONGS, IMPROPER, SCHEME_NOTE} from '../data/alphabet.js';
 import {S} from './store.js';
 
 export const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
@@ -29,18 +29,34 @@ export function renderParadigm(id){
 }
 
 /* ---------- widgets ---------- */
+
+/* Three schemes now, so the sound is looked up rather than branched on.
+   Anything stored before the Byzantine column existed falls back to its own
+   value, and an unknown scheme falls back to Erasmian rather than printing
+   "undefined". */
+export const SCHEMES = [
+  {k:'er',  short:'Erasmian',  long:'Erasmian'},
+  {k:'koi', short:'Restored',  long:'Restored Koine'},
+  {k:'byz', short:'Byzantine', long:'Byzantine (church)'},
+];
+export const sound = (row, pron) => row[pron] || row.er;
+
+function schemeSeg(short){
+  const pron = S.settings.pron;
+  return `<div class="seg seg-3" data-pron-seg>${SCHEMES.map(x=>
+    `<button data-pron="${x.k}" class="${pron===x.k?'on':''}">${esc(short?x.short:x.long)}</button>`
+  ).join('')}</div>`;
+}
+
 function alphabetTable(){
   const pron = S.settings.pron;
-  return `<div class="seg" data-pron-seg>
-      <button data-pron="er" class="${pron==='er'?'on':''}">Erasmian</button>
-      <button data-pron="koi" class="${pron==='koi'?'on':''}">Restored Koine</button>
-    </div>
+  return `${schemeSeg(true)}
     <div class="alpha">${LETTERS.map(L=>`
       <div class="alpha-c">
         <div class="l">${esc(L.u)} ${esc(L.l)}${canSpeak() && S.settings.audio !== false
           ? `<button class="say" data-say="${attr(L.l)}" aria-label="Hear ${attr(L.name)}">${I.speak}</button>` : ''}</div>
         <div class="nm">${esc(L.name)} <span class="dim">(${esc(L.tr)})</span></div>
-        <div class="s">${esc(pron==='er'?L.er:L.koi)}</div>
+        <div class="s">${esc(sound(L, pron))}</div>
         ${L.note?`<div class="s" style="margin-top:5px">${inline(L.note)}</div>`:''}
       </div>`).join('')}</div>`;
 }
@@ -50,14 +66,15 @@ function diphthongTable(){
   return `<div class="tblwrap"><table><thead><tr><th>Diphthong</th><th>Sound</th><th>Example</th></tr></thead>
     <tbody>${DIPHTHONGS.map(d=>`<tr>
       <td class="gk" style="font-size:18px">${esc(d.d)}</td>
-      <td>${esc(pron==='er'?d.er:d.koi)}</td>
+      <td>${esc(sound(d, pron))}</td>
       <td><span class="gk" style="font-size:17px">${esc(d.ex)}</span> <span class="dim small">${esc(d.g)}</span></td>
     </tr>`).join('')}</tbody></table></div>
     <div class="cap">Improper diphthongs (iota subscript)</div>
     <div class="tblwrap"><table><tbody>${IMPROPER.map(d=>`<tr>
       <td class="gk" style="font-size:19px">${esc(d.d)}</td>
       <td><span class="gk" style="font-size:17px">${esc(d.ex)}</span></td>
-      <td class="muted small">${esc(d.g)}</td></tr>`).join('')}</tbody></table></div>`;
+      <td class="muted small">${esc(d.g)}</td></tr>`).join('')}</tbody></table></div>
+    ${SCHEME_NOTE[pron] ? `<p class="small muted">${inline(SCHEME_NOTE[pron])}</p>` : ''}`;
 }
 
 const WIDGETS = {'alphabet-table':alphabetTable, 'diphthong-table':diphthongTable};
@@ -100,6 +117,7 @@ export const bar  = (pct) => `<div class="bar"><i style="width:${Math.max(0,Math
 export function corpusPill(c){
   if (c === 'lxx')  return '<span class="pill lxx">LXX</span>';
   if (c === 'patr') return '<span class="pill patr">Fathers</span>';
+  if (c === 'lit')  return '<span class="pill lit">Liturgy</span>';
   return '';
 }
 

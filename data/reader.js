@@ -273,6 +273,137 @@ export const PASSAGES = [
     'τὸν ποιήσαντά σε: an articular participle used substantivally — "the one who made you". Learn this construction and patristic Greek opens up.',
   ]
 },
+{
+  id:'responses', title:'Lord, have mercy', ref:'Liturgical responses', corpus:'lit', unit:2,
+  blurb:'The first Greek most people in an Orthodox parish learn, because it comes round every few minutes. Short, fixed, and worth knowing cold.',
+  verses:[
+    {n:1, label:'The litany response', en:'Lord, have mercy.', words:[
+      w('Κύριε','κύριος','noun · voc sg masc','Lord'),
+      w('ἐλέησον','ἐλεέω','verb · aor act impv 2 sg','have mercy')]},
+    {n:2, label:'Before the Gospel', en:'Wisdom. Stand upright.', words:[
+      w('Σοφία','σοφία','noun · nom sg fem','wisdom'),
+      w('Ὀρθοί','ὀρθός','adj · nom pl masc','upright, standing')]},
+    {n:3, label:'Before the Creed', en:'Let us attend.', words:[
+      w('Πρόσχωμεν','προσέχω','verb · aor act subj 1 pl','let us attend')]},
+    {n:4, label:'To the bishop', en:'For many years, master.', words:[
+      w('Εἰς','εἰς','prep + acc.','for, unto'),
+      w('πολλὰ','πολύς','adj · acc pl neut','many'),
+      w('ἔτη','ἔτος','noun · acc pl neut','years'),
+      w('δέσποτα','δεσπότης','noun · voc sg masc','master')]},
+    {n:5, label:'The assent', en:'Amen.', words:[
+      w('Ἀμήν','ἀμήν','indecl. (Hebrew)','amen, truly, so be it')]},
+  ],
+  notes:['Ἐλέησον is an aorist imperative — the aorist asks for the act itself, not for mercy kept up over time. Πρόσχωμεν is a hortatory subjunctive: "let us", first person plural, the form a leader uses to include himself in the command.']
+},
+{
+  id:'trisagion', title:'Holy God', ref:'The Trisagion', corpus:'lit', unit:4,
+  blurb:'Sung at nearly every service. Four words of vocabulary and one grammatical trick you have already met in John 1:1.',
+  verses:[
+    {n:1, label:'The Trisagion', en:'Holy God, Holy Mighty, Holy Immortal, have mercy on us.', words:[
+      w('Ἅγιος','ἅγιος','adj · nom sg masc','holy'),
+      w('ὁ','ὁ','art · nom sg masc','the'),
+      w('Θεός','θεός','noun · nom sg masc','God'),
+      w('Ἅγιος','ἅγιος','adj · nom sg masc','holy'),
+      w('Ἰσχυρός','ἰσχυρός','adj · nom sg masc','mighty, strong'),
+      w('Ἅγιος','ἅγιος','adj · nom sg masc','holy'),
+      w('Ἀθάνατος','ἀθάνατος','adj · nom sg masc','immortal'),
+      w('ἐλέησον','ἐλεέω','verb · aor act impv 2 sg','have mercy'),
+      w('ἡμᾶς','ἐγώ','pron · acc pl','us')]},
+  ],
+  notes:['There is no verb in the first three clauses: Greek simply sets the adjective beside the noun and leaves "is" to be understood. And note which word carries the article — ὁ Θεός is the subject, Ἅγιος the predicate, exactly the pattern that makes θεὸς ἦν ὁ λόγος mean "the Word was God" and not "God was the Word".']
+},
+{
+  id:'paschal', title:'Christ is risen', ref:'The Paschal troparion', corpus:'lit', unit:7,
+  blurb:'Sung over and over through the forty days of Pascha. Two aorist participles doing the work of two whole clauses — the cleanest example of the construction you will ever meet.',
+  verses:[
+    {n:1, label:'The troparion', en:'Christ is risen from the dead, trampling down death by death, and granting life to those in the tombs.', words:[
+      w('Χριστὸς','Χριστός','noun · nom sg masc','Christ'),
+      w('ἀνέστη','ἀνίστημι','verb · aor act ind 3 sg','rose, stood up'),
+      w('ἐκ','ἐκ','prep + gen.','out of, from'),
+      w('νεκρῶν','νεκρός','adj · gen pl masc','the dead'),
+      w('θανάτῳ','θάνατος','noun · dat sg masc','by death'),
+      w('θάνατον','θάνατος','noun · acc sg masc','death'),
+      w('πατήσας','πατέω','verb · aor act ptc nom sg masc','having trampled'),
+      w('καὶ','καί','conj','and'),
+      w('τοῖς','ὁ','art · dat pl masc','to those'),
+      w('ἐν','ἐν','prep + dat.','in'),
+      w('τοῖς','ὁ','art · dat pl neut','the'),
+      w('μνήμασι','μνῆμα','noun · dat pl neut','tombs'),
+      w('ζωὴν','ζωή','noun · acc sg fem','life'),
+      w('χαρισάμενος','χαρίζομαι','verb · aor mid ptc nom sg masc','having granted')]},
+  ],
+  notes:['Ἀνέστη is intransitive: the aorist active of ἀνίστημι means "he rose", not "he raised". Θανάτῳ θάνατον is a dative of means beside its own accusative object — death as the instrument, death as the thing destroyed. Both participles are nominative masculine singular, agreeing with Χριστός across the whole sentence.']
+},
+{
+  id:'theotokos', title:'Rejoice, O Virgin', ref:'Θεοτόκε Παρθένε', corpus:'lit', unit:8,
+  blurb:'Gabriel’s greeting and Elizabeth’s, joined into one hymn. Vocatives throughout, and two perfect passive participles.',
+  verses:[
+    {n:1, label:'Gabriel\u2019s greeting', en:'Virgin Mother of God, rejoice, Mary full of grace, the Lord is with you.', words:[
+      w('Θεοτόκε','Θεοτόκος','noun · voc sg fem','Birthgiver of God'),
+      w('Παρθένε','παρθένος','noun · voc sg fem','Virgin'),
+      w('χαῖρε','χαίρω','verb · pres act impv 2 sg','rejoice, hail'),
+      w('κεχαριτωμένη','χαριτόω','verb · perf pass ptc voc sg fem','having been graced'),
+      w('Μαρία','Μαρία','noun · voc sg fem','Mary'),
+      w('ὁ','ὁ','art · nom sg masc','the'),
+      w('Κύριος','κύριος','noun · nom sg masc','Lord'),
+      w('μετὰ','μετά','prep + gen.','with'),
+      w('σοῦ','σύ','pron · gen sg','you')]},
+    {n:2, label:'Elizabeth\u2019s greeting', en:'Blessed are you among women, and blessed is the fruit of your womb, for you bore the Saviour of our souls.', words:[
+      w('εὐλογημένη','εὐλογέω','verb · perf pass ptc nom sg fem','blessed'),
+      w('σὺ','σύ','pron · nom sg','you'),
+      w('ἐν','ἐν','prep + dat.','among'),
+      w('γυναιξί','γυνή','noun · dat pl fem','women'),
+      w('καὶ','καί','conj','and'),
+      w('εὐλογημένος','εὐλογέω','verb · perf pass ptc nom sg masc','blessed'),
+      w('ὁ','ὁ','art · nom sg masc','the'),
+      w('καρπὸς','καρπός','noun · nom sg masc','fruit'),
+      w('τῆς','ὁ','art · gen sg fem','the'),
+      w('κοιλίας','κοιλία','noun · gen sg fem','womb'),
+      w('σου','σύ','pron · gen sg','your'),
+      w('ὅτι','ὅτι','conj','because, for'),
+      w('Σωτῆρα','σωτήρ','noun · acc sg masc','Saviour'),
+      w('ἔτεκες','τίκτω','verb · aor act ind 2 sg','you bore'),
+      w('τῶν','ὁ','art · gen pl fem','of the'),
+      w('ψυχῶν','ψυχή','noun · gen pl fem','souls'),
+      w('ἡμῶν','ἐγώ','pron · gen pl','our')]},
+  ],
+  notes:['Κεχαριτωμένη is a perfect passive participle with its reduplicated κε-: not "full of grace" as a quality she has, but "having been graced" — something done to her, and still standing. The same tense sits behind εὐλογημένη. Greek perfects describe a past act whose result is present.']
+},
+{
+  id:'phos', title:'O gladsome light', ref:'Φῶς ἱλαρόν · Vespers', corpus:'lit', unit:8,
+  blurb:'Sung at sunset as the lamps are lit, and already called ancient in the fourth century — among the oldest Christian hymns outside the Bible still in use.',
+  verses:[
+    {n:1, label:'The invocation', en:'O gladsome light of the holy glory of the immortal Father, heavenly, holy, blessed, Jesus Christ,', words:[
+      w('Φῶς','φῶς','noun · voc sg neut','light'),
+      w('ἱλαρὸν','ἱλαρός','adj · voc sg neut','gladsome, cheerful'),
+      w('ἁγίας','ἅγιος','adj · gen sg fem','holy'),
+      w('δόξης','δόξα','noun · gen sg fem','glory'),
+      w('ἀθανάτου','ἀθάνατος','adj · gen sg masc','immortal'),
+      w('Πατρός','πατήρ','noun · gen sg masc','Father'),
+      w('οὐρανίου','οὐράνιος','adj · gen sg masc','heavenly'),
+      w('ἁγίου','ἅγιος','adj · gen sg masc','holy'),
+      w('μάκαρος','μάκαρ','adj · gen sg masc','blessed'),
+      w('Ἰησοῦ','Ἰησοῦς','noun · voc sg masc','Jesus'),
+      w('Χριστέ','Χριστός','noun · voc sg masc','Christ')]},
+    {n:2, label:'The praise', en:'having come to the setting of the sun, having seen the evening light, we praise the Father, the Son, and the Holy Spirit, God.', words:[
+      w('ἐλθόντες','ἔρχομαι','verb · aor act ptc nom pl masc','having come'),
+      w('ἐπὶ','ἐπί','prep + acc.','to, upon'),
+      w('τὴν','ὁ','art · acc sg fem','the'),
+      w('ἡλίου','ἥλιος','noun · gen sg masc','of the sun'),
+      w('δύσιν','δύσις','noun · acc sg fem','setting'),
+      w('ἰδόντες','ὁράω','verb · aor act ptc nom pl masc','having seen'),
+      w('φῶς','φῶς','noun · acc sg neut','light'),
+      w('ἑσπερινόν','ἑσπερινός','adj · acc sg neut','of the evening'),
+      w('ὑμνοῦμεν','ὑμνέω','verb · pres act ind 1 pl','we praise, we hymn'),
+      w('Πατέρα','πατήρ','noun · acc sg masc','Father'),
+      w('Υἱόν','υἱός','noun · acc sg masc','Son'),
+      w('καὶ','καί','conj','and'),
+      w('ἅγιον','ἅγιος','adj · acc sg neut','holy'),
+      w('Πνεῦμα','πνεῦμα','noun · acc sg neut','Spirit'),
+      w('Θεόν','θεός','noun · acc sg masc','God')]},
+  ],
+  notes:['The whole first verse is one long vocative: everything is addressed to Christ, and the main verb does not arrive until ὑμνοῦμεν near the end. Greek can hold a sentence open like that for as long as it likes, which is why reading it aloud is how you learn to hear where it is going.']
+},
 ];
 
 export const PASSAGE_BY_ID = Object.fromEntries(PASSAGES.map(p => [p.id, p]));
