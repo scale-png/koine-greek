@@ -5,7 +5,7 @@ const DEFAULT = {
   lessons:{},        // lessonId -> {done:true, at:ts, score:n}
   cards:{},          // cardId   -> SRS state
   readWords:{},      // passageId.wordIndex -> true (words you have looked up)
-  settings:{theme:'light', pron:'er', dailyGoal:20, audio:true, rate:0.8},
+  settings:{theme:'light', pron:'byz', dailyGoal:20, audio:true, rate:0.8, pronPicked:false},
   stats:{streak:0, lastDay:null, days:{}, reviews:0, correct:0},
 };
 
@@ -16,9 +16,19 @@ function load(){
     const raw = localStorage.getItem(KEY);
     if (!raw) return structuredClone(DEFAULT);
     const o = JSON.parse(raw);
-    return {...structuredClone(DEFAULT), ...o,
+    const st = {...structuredClone(DEFAULT), ...o,
       settings:{...DEFAULT.settings, ...(o.settings||{})},
       stats:{...DEFAULT.stats, ...(o.stats||{})}};
+    /* Byzantine became the default after this app already had a stored
+       setting, so an existing install is moved across once. Picking a scheme
+       by hand sets pronPicked, and after that nothing here touches it. */
+    if (!st.settings.pronPicked){
+      st.settings.pron = 'byz'; st.settings.pronPicked = true;
+      /* write it straight back, so the stored copy and the running copy agree
+         and an export carries the same value the screen shows */
+      try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){}
+    }
+    return st;
   }catch(e){ console.warn('store reset', e); return structuredClone(DEFAULT); }
 }
 

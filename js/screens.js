@@ -506,7 +506,9 @@ export function settingsScreen(){
       root.querySelectorAll('[data-th]').forEach(b=>b.addEventListener('click',()=>{
         S.setSetting('theme', b.dataset.th);
         document.documentElement.dataset.theme = b.dataset.th; rerender(); }));
-      root.querySelectorAll('[data-pr]').forEach(b=>b.addEventListener('click',()=>{ S.setSetting('pron', b.dataset.pr); rerender(); }));
+      root.querySelectorAll('[data-pr]').forEach(b=>b.addEventListener('click',()=>{
+        S.setSetting('pronPicked', true);
+        S.setSetting('pron', b.dataset.pr); rerender(); }));
       root.querySelectorAll('[data-au]').forEach(b=>b.addEventListener('click',()=>{ S.setSetting('audio', b.dataset.au==='1'); rerender(); }));
       root.querySelectorAll('[data-rate]').forEach(b=>b.addEventListener('click',()=>{
         S.setSetting('rate', parseFloat(b.dataset.rate)); rerender();

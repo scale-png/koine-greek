@@ -106,7 +106,9 @@ export function renderSections(sections){
 /* delegated handler for the pronunciation toggle inside lessons */
 export function bindPronToggle(root, rerender){
   root.querySelectorAll('[data-pron-seg] button').forEach(b=>{
-    b.addEventListener('click', ()=>{ S.setSetting('pron', b.dataset.pron); rerender(); });
+    b.addEventListener('click', ()=>{
+      S.setSetting('pronPicked', true);
+      S.setSetting('pron', b.dataset.pron); rerender(); });
   });
 }
 
