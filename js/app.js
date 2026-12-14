@@ -1,6 +1,7 @@
 import {S} from './store.js';
 import {dueCount} from './srs.js';
 import * as V from './screens.js';
+import {I} from './icons.js';
 
 const app  = document.getElementById('app');
 const bar  = document.getElementById('topbar');
@@ -21,10 +22,10 @@ const ROUTES = [
 ];
 
 const TABS = [
-  {h:'#/learn',  ic:'📖', l:'Learn'},
-  {h:'#/review', ic:'🔁', l:'Review'},
-  {h:'#/read',   ic:'📜', l:'Read'},
-  {h:'#/ref',    ic:'🔎', l:'Reference'},
+  {h:'#/learn',  ic:I.learn,  l:'Learn'},
+  {h:'#/review', ic:I.review, l:'Review'},
+  {h:'#/read',   ic:I.read,   l:'Read'},
+  {h:'#/ref',    ic:I.ref,    l:'Reference'},
 ];
 
 let current = null;
@@ -40,9 +41,9 @@ function paint(){
   current = view;
 
   bar.innerHTML = `<div class="topbar-in">
-    ${view.back ? `<button class="iconbtn" data-go="${view.back}" aria-label="Back">‹</button>` : `<div style="width:2px"></div>`}
+    ${view.back ? `<button class="iconbtn" data-go="${view.back}" aria-label="Back">${I.back}</button>` : `<div style="width:2px"></div>`}
     <h1>${view.title}${view.sub?`<div class="sub">${view.sub}</div>`:''}</h1>
-    ${hash.startsWith('#/settings') ? '' : `<button class="iconbtn" data-go="#/settings" aria-label="Settings">⚙</button>`}
+    ${hash.startsWith('#/settings') ? '' : `<button class="iconbtn" data-go="#/settings" aria-label="Settings">${I.sliders}</button>`}
   </div>`;
 
   app.innerHTML = view.html;

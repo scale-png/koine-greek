@@ -8,6 +8,7 @@ import {dueCards, dueCount, ensureCards, grade, newCard, cardStats} from './srs.
 import {inline, esc} from './md.js';
 import {renderSections, renderParadigm, bindPronToggle, bar, corpusPill, shuffle} from './ui.js';
 import {buildLessonQueue, itemForCard} from './drills.js';
+import {I} from './icons.js';
 
 export const go = (h) => { location.hash = h; };
 
@@ -19,16 +20,11 @@ export function learnScreen(){
   const due = dueCount();
 
   let html = `<div class="wrap">
-    <div class="card">
-      <div class="spread">
-        <div>
-          <div class="xs">Your course</div>
-          <div style="font-size:21px;font-weight:650;margin-top:2px">${done} of ${total} lessons</div>
-          <div class="small muted">${S.stats.streak>0?`${S.stats.streak}-day streak · `:''}${S.todayCount()} reviews today</div>
-        </div>
-        <div style="font-size:30px">🏛️</div>
-      </div>
-      <div style="margin-top:12px">${bar(done/total*100)}</div>
+    <div class="card nb">
+      <div class="xs" style="color:var(--accent)">Your course</div>
+      <div style="font-size:31px;font-weight:500;margin-top:1px;line-height:1.1">${done} of ${total} lessons</div>
+      <div class="small muted" style="font-style:italic">${S.stats.streak>0?`${S.stats.streak}-day streak · `:''}${S.todayCount()} reviews today</div>
+      <div style="margin-top:17px">${bar(done/total*100)}</div>
     </div>
 
     <button class="card tight" style="width:100%;text-align:left;display:block" data-go="#/lesson/${nextId}">
@@ -42,7 +38,7 @@ export function learnScreen(){
         <div class="xs" style="color:var(--accent)">Review due</div>
         <div style="font-size:16px;font-weight:600;margin-top:3px">${due} card${due===1?'':'s'} waiting</div>
         <div class="small dim">Spaced repetition keeps what you have learned</div>
-      </div><div style="font-size:24px">⏳</div></div>
+      </div><div class="mk" style="color:var(--accent);flex:none;width:23px">${I.review}</div></div>
     </button>` : ''}
   `;
 
@@ -120,7 +116,7 @@ export function drillScreen(id){
       S.completeLesson(id, total ? Math.round(correct/total*100) : 100);
       const nxt = nextLesson(id);
       return `<div class="empty">
-        <div class="em">✓</div>
+        <div class="em">${I.check}</div>
         <div style="font-size:21px;font-weight:650;color:var(--ink)">${correct} / ${total}</div>
         <p class="muted" style="max-width:320px;margin:8px auto 20px">Lesson complete. These words and forms are now in your review queue and will come back over the next few days.</p>
         <button class="btn" data-go="${nxt?`#/lesson/${nxt}`:'#/learn'}">${nxt?'Next lesson →':'Back to the course'}</button>
@@ -135,14 +131,14 @@ export function reviewScreen(){
   if (!queue.length){
     const st = cardStats();
     return {title:'Review', sub:'spaced repetition', html:`<div class="wrap"><div class="empty">
-      <div class="em">🌙</div>
+      <div class="em">${I.moon}</div>
       <div style="font-size:19px;font-weight:600;color:var(--ink)">Nothing due</div>
       <p class="muted" style="max-width:330px;margin:8px auto 18px">You are up to date. ${st.tomorrow} card${st.tomorrow===1?'':'s'} come back tomorrow.</p>
       <button class="btn" data-go="#/learn">Carry on with the course</button>
     </div></div>`};
   }
   return sessionScreen({title:'Review', sub:`${queue.length} due`, back:'#/learn', queue,
-    onFinish:(c,t)=>`<div class="empty"><div class="em">✓</div>
+    onFinish:(c,t)=>`<div class="empty"><div class="em">${I.check}</div>
       <div style="font-size:21px;font-weight:650;color:var(--ink)">${c} / ${t}</div>
       <p class="muted" style="max-width:320px;margin:8px auto 20px">Review done. ${dueCount()} still due.</p>
       <button class="btn" data-go="#/learn">Done</button>
@@ -297,7 +293,7 @@ export function readScreen(id){
             <div class="lx">${esc(w.l)}</div>
             <div class="ps">${esc(w.p)}</div>
             <div class="gl">${esc(w.g)}</div>
-          </div><button class="iconbtn" data-x>✕</button></div>`;
+          </div><button class="iconbtn" data-x aria-label="Close">${I.close}</button></div>`;
         document.body.appendChild(pop);
         pop.querySelector('[data-x]').addEventListener('click', ()=>{ pop.remove(); pop=null; span.classList.remove('sel'); });
       }));
@@ -408,8 +404,8 @@ export function settingsScreen(){
   const th = S.settings.theme, pr = S.settings.pron;
   const render = () => `<div class="wrap">
     <div class="xs" style="margin-top:14px">Appearance</div>
-    <div class="seg"><button data-th="dark" class="${th==='dark'?'on':''}">Dark</button>
-      <button data-th="light" class="${th==='light'?'on':''}">Light</button></div>
+    <div class="seg"><button data-th="light" class="${th==='light'?'on':''}">Paper</button>
+      <button data-th="dark" class="${th==='dark'?'on':''}">Lamp</button></div>
     <div class="xs" style="margin-top:18px">Pronunciation</div>
     <div class="seg"><button data-pr="er" class="${pr==='er'?'on':''}">Erasmian</button>
       <button data-pr="koi" class="${pr==='koi'?'on':''}">Restored Koine</button></div>
@@ -417,8 +413,8 @@ export function settingsScreen(){
     <hr class="sep">
     <div class="xs">Your data</div>
     <p class="small muted">Everything is stored on this device only. Nothing is uploaded anywhere.</p>
-    <button class="btn sub" data-export>Copy my progress to the clipboard</button>
-    <button class="btn ghost" style="margin-top:10px" data-import>Restore from pasted data</button>
+    <button class="btn sub" data-export>Copy my progress</button>
+    <button class="btn ghost" style="margin-top:10px" data-import>Restore from a paste</button>
     <button class="btn ghost" style="margin-top:10px;color:var(--bad);border-color:var(--bad)" data-reset>Erase all progress</button>
     <div data-msg class="small center dim" style="margin-top:12px"></div>
     <hr class="sep">

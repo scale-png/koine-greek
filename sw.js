@@ -24,6 +24,7 @@ const ASSETS = [
   "./index.html",
   "./js/app.js",
   "./js/drills.js",
+  "./js/icons.js",
   "./js/md.js",
   "./js/screens.js",
   "./js/srs.js",

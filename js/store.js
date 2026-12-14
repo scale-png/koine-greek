@@ -5,7 +5,7 @@ const DEFAULT = {
   lessons:{},        // lessonId -> {done:true, at:ts, score:n}
   cards:{},          // cardId   -> SRS state
   readWords:{},      // passageId.wordIndex -> true (words you have looked up)
-  settings:{theme:'dark', pron:'er', dailyGoal:20},
+  settings:{theme:'light', pron:'er', dailyGoal:20},
   stats:{streak:0, lastDay:null, days:{}, reviews:0, correct:0},
 };
 
